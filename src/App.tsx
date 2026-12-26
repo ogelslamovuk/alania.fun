@@ -201,6 +201,9 @@ function App() {
           <a href="#trips" onClick={closeMenu}>
             Маршруты
           </a>
+          <a href="/guide/" onClick={closeMenu}>
+            Путеводитель
+          </a>
           <a href="#prices" onClick={closeMenu}>
             Стоимость
           </a>
@@ -332,7 +335,13 @@ function App() {
               <p className="eyebrow">Маршруты из Владикавказа</p>
               <h2 id="trips-title">С чего начнём?</h2>
             </div>
-            <p>{tripsIntro}</p>
+            <p>
+              {tripsIntro}
+              <br />
+              <a className="text-link" href="/guide/">
+                Путеводитель по Осетии <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </p>
           </div>
           <article className="featured-route">
             <div className="featured-route__photo">

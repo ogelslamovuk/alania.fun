@@ -37,6 +37,11 @@ jobs:
         env:
           VITE_LEAD_ENDPOINT: ${{ vars.VITE_LEAD_ENDPOINT }}
 
+      - name: Verify guide pages and monitoring
+        run: |
+          npm run check:guides
+          npm run test:monitor
+
       - name: Configure Pages
         if: github.ref == 'refs/heads/master'
         uses: actions/configure-pages@v5
