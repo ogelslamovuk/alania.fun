@@ -1,0 +1,25 @@
+name: Site health and visibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 0,2-6'
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'ogelslamovuk/alania.fun' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check published pages and write summary
+        run: node scripts/monitor.mjs ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 4 * * 1') && '--weekly' || '' }}

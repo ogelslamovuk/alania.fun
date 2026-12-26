@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && node scripts/build.mjs",
     "preview": "vite preview",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "check:guides": "node scripts/check-guides.mjs",
+    "monitor": "node scripts/monitor.mjs",
+    "test:monitor": "node --test scripts/monitor.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.14.0",

@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { hero } from "./data/content";
 import { structuredData } from "./structured-data";
+export { guidePages } from "./guide-pages";
 
 export function prerender(template: string) {
   const schema = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
