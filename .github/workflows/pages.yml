@@ -41,6 +41,7 @@ jobs:
         run: |
           npm run check:guides
           npm run test:monitor
+          node --test scripts/notify-search.test.mjs
 
       - name: Configure Pages
         if: github.ref == 'refs/heads/master'

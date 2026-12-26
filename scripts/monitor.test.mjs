@@ -32,7 +32,7 @@ test("retries transport failures, rejects missing pages, blocked indexing and in
 test("distinguishes baseline observations from differences without emitting third-party content", async () => {
   const report = await inspect(async url => {
     if (url.startsWith("https://alania.fun/")) return local(url);
-    return { text: "<p>4-х местное авто — 11 000 ₽</p>" + "untrusted ".repeat(50) };
+    return { text: "<p>4-х местное авто — 12 000 ₽</p>" + "untrusted ".repeat(50) };
   }, true, 0);
   assert.equal(report.summary.match(/ориентир найден/g).length, 1);
   assert.equal(report.summary.match(/требуется сверка/g).length, 2);

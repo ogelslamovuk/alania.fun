@@ -8,7 +8,7 @@ const paths = ["/", "/guide/", ...guides.map(g => "/guide/" + g.slug + "/")];
 
 // Only public, fixed pages. Never send fetched text to job commands, markup or logs.
 const references = [
-  ["Шанти Тур · три ущелья", "https://shantitour.ru/3-ushhelya-za-odin-den/", /4-х местное авто.{0,18}?11\s*000\s*₽/i, "11 000 ₽ за машину"],
+  ["Шанти Тур · три ущелья", "https://shantitour.ru/3-ushhelya-za-odin-den/", /4-х местное авто.{0,18}?12\s*000\s*₽/i, "12 000 ₽ за машину"],
   ["Discovery Ossetia · Цей", "https://discoveryossetia.ru/tours/tseyskaya-skazka", /14\s*000\s*₽.{0,15}до 4 человек/i, "14 000 ₽ за авто"],
   ["Alania Drive · Мамисон", "https://alania-drive.ru/ru/transfers", /Горнолыжный курорт Мамисон.{0,100}?8\s*400\s*₽/i, "от 8 400 ₽"],
 ];

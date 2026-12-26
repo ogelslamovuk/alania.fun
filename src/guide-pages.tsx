@@ -11,7 +11,7 @@ const href = (item: GuideArticle) => base + item.slug + "/";
 function pageData(guide?: GuideArticle) {
   const title = guide?.title ?? hub;
   const url = guide ? href(guide) : base;
-  const summary = guide?.summary ?? "Куда поехать из Владикавказа на полдня, день или выходные. Ущелья, горячие источники, прогулки с детьми и трансферы из аэропорта.";
+  const summary = guide?.summary ?? "Как выбрать рейсы на выходные в Осетии, сколько стоит поездка в горы и куда съездить из Владикавказа на полдня или на целый день.";
   const image = siteUrl + "images/" + (guide?.photo ?? "fiagdon-summer") + ".jpg";
   const alt = guide?.alt ?? "Солнечная долина Фиагдона со стороны Цмити";
   const crumbs = [[siteUrl, "alania.fun"], [base, hub]];
