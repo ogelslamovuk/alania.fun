@@ -6,7 +6,9 @@ import { notification } from "./notify-search.mjs";
 const paths = ["/", "/guide/osetiya-na-vyhodnye/"];
 const local = async url => {
   assert.equal(new URL(url).origin, "https://alania.fun");
-  return new Response(await readFile("dist" + new URL(url).pathname + (url.endsWith("/") ? "index.html" : "")));
+  const content = await readFile("dist" + new URL(url).pathname + (url.endsWith("/") ? "index.html" : ""), "utf8");
+  // Exercise both doubled CR on a Windows machine and plain LF on Linux CI.
+  return new Response(content.includes("\r\n") ? content.replace(/\r+\n/g, "\n") : content.replaceAll("\n", "\r\r\n"));
 };
 
 test("preview is offline, removes duplicates and refuses unlisted URLs", async () => {

@@ -7,7 +7,8 @@ const origin = "https://alania.fun";
 const key = "c860b1094058409c843a6456b77bdb37";
 const proofPath = "/" + key + ".txt";
 const endpoint = "https://api.indexnow.org/indexnow";
-const lf = text => text.replaceAll("\r\n", "\n");
+// Windows prerender can emit CRCRLF before </body>. Pages builds use LF.
+const lf = text => text.replace(/\r+\n/g, "\n");
 
 export async function notification(paths, send = false, request = fetch) {
   const local = path => readFile("dist" + path, "utf8");
