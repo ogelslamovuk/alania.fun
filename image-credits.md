@@ -2,6 +2,8 @@
 
 ## Путеводитель
 
+- `rekom.jpg` и `rekom.webp` — святилище Реком в Цее, фото Александра Попрыгина. [Оригинал на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Мужское_святилище_бога_плодородия_Реком._Женщинам_сюда_дорога_закрыта._-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Снимок уменьшен до ширины 1200 пикселей и перекодирован в JPEG и WebP, метаданные удалены.
+
 - `airport-vladikavkaz.jpg`, `.webp` — зал аэропорта Владикавказа в 2022 году. Автор Stolbovsky, [оригинал на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vladikavkaz_International_Airport_01.jpg). Уменьшено и перекодировано, метаданные удалены. Оригинал и производные доступны по [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - Остальные материалы используют снимки из описанных ниже серий. В статье про источники использован атмосферный кадр купания, снятый в Исландии. Фотография долины у Тибских источников иллюстрирует дорогу в Мамисон.
 

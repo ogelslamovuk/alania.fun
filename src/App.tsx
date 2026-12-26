@@ -277,7 +277,7 @@ function App() {
             <h1 id="hero-title">{hero.title}</h1>
             <p className="hero__intro">{hero.subtitle}</p>
             <div className="hero__actions">
-              <WhatsApp className="button--light" placement={{ placement: "hero" }}>
+              <WhatsApp className="button--light" placement={{ placement: "hero" }} message={hero.message}>
                 Обсудить поездку в WhatsApp
               </WhatsApp>
               <a className="hero__explore" href="#trips">
@@ -318,7 +318,10 @@ function App() {
           </div>
           <div className="local-scenes__copy">
             <h2 id="local-scenes-title">Заедем на пироги</h2>
-            <p>По дороге можно попробовать пироги с сыром, мясом или зеленью и осетинское пиво. А у Эльбруса спросить, почему на праздничном осетинском столе их традиционно три.</p>
+            <p>Попробуйте цахараджын — горячий пирог со свекольными листьями и сыром. К нему здесь подают осетинское пиво. А за столом спросите Эльбруса, почему на праздник пекут именно три пирога.</p>
+            <a className="text-link" href="/guide/osetiya-na-vyhodnye/">
+              План на выходные в Осетии <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </section>
 
@@ -357,7 +360,7 @@ function App() {
                 <li><strong>Даргавс</strong><span>Некрополь и панорама долины</span></li>
                 <li><strong>Фиагдон</strong><span>Башни и Куртатинское ущелье</span></li>
               </ol>
-              <p className="featured-route__note">Три ущелья за день, с остановками у самых красивых видов.</p>
+              <p className="featured-route__note">В Даргавсе заглянем в «Город мёртвых», а в Дзивгисе попробуйте разглядеть крепость на скале.</p>
               <WhatsApp className="button--green" placement={{ placement: "featured-route", route: "three-gorges" }} message="Эльбрус, здравствуйте! Впервые еду в Осетию, интересует маршрут «Три ущелья». Подскажите время выезда и стоимость.">Хочу увидеть три ущелья</WhatsApp>
             </div>
           </article>
@@ -372,7 +375,10 @@ function App() {
                 <div className="route-choice__copy">
                   <p className="route-choice__format">{trip.id === "fiagdon" ? `Горы и башни · ${trip.format.toLowerCase()}` : trip.format}</p>
                   <h3>{trip.title}</h3>
-                  <p className="route-choice__description">{trip.text}</p>
+                  <p className="route-choice__description">
+                    {trip.text}
+                    {trip.id === "tsey" && <> <a href="/guide/rekom/">История святилища Реком</a></>}
+                  </p>
                   {"photoCredit" in trip && (
                     <p className="route-choice__credit">Фото: <a href={trip.photoCredit.url} target="_blank" rel="noopener noreferrer">{trip.photoCredit.label}</a></p>
                   )}
@@ -385,7 +391,7 @@ function App() {
           </div>
           <div className="route-custom">
             <p>
-              <strong>Маршрут под ваши планы.</strong> На полдня, на день или на несколько дней. Заберём, покажем интересные места и привезём обратно. Трансферы — по всему Кавказу.
+              <strong>Маршрут под ваши планы.</strong> Заберём в аэропорту или в городе, покажем горы и привезём обратно. Если дальше едете в Грузию, оставьте <a href="/guide/po-puti-v-tbilisi/">день на Осетию по пути в Тбилиси</a>.
             </p>
             <a
               className="text-link"
@@ -410,7 +416,7 @@ function App() {
             <div className="prices__intro">
               <p className="eyebrow">Бюджет поездки</p>
               <h2 id="prices-title">{prices.title}</h2>
-              <p>{prices.text}</p>
+              <p>{prices.text} <a href="/guide/skolko-stoit-poezdka/">Примеры расчёта</a></p>
               <a
                 className="text-link"
                 href={contacts.whatsappHref}

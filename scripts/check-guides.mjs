@@ -7,12 +7,16 @@ const path = slug => "/guide/" + slug + "/";
 const expected = ["/", "/guide/", ...guides.map(g => path(g.slug))];
 const file = name => readFile("dist" + name, "utf8");
 const urls = [...(await file("/sitemap.xml")).matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-assert.ok(guides.length >= 16);
+assert.ok(guides.length >= 20);
 assert.deepEqual(urls.sort(), expected.map(p => domain + p).sort());
 const pages = new Map(await Promise.all(expected.map(async p => [p, await file(p + "index.html")])));
 const titles = new Set(), descriptions = new Set(), headings = new Set();
 const images = new Set();
 assert.ok(pages.get("/").includes('href="/guide/"'));
+for (const slug of ["osetiya-na-vyhodnye", "skolko-stoit-poezdka", "rekom", "po-puti-v-tbilisi"]) {
+  assert.ok(pages.get("/").includes('href="' + path(slug) + '"'), slug);
+  assert.ok(pages.has(path(slug)), slug);
+}
 for (const [pathname, html] of pages) {
   assert.doesNotMatch(html, /\uFFFD|\?\?\?|РџР|СЃР/);
   const url = domain + pathname;
